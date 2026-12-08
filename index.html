@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名刺管理</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="名刺管理">
+<meta name="theme-color" content="#1a73e8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: linear-gradient(135deg, #1e3a8a, #1a73e8 55%, #14b8a6); color: #fff; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; }
+  .box { max-width: 420px; padding: 32px 24px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  h1 { font-size: 24px; margin: 18px 0 6px; }
+  a.btn { display: block; margin: 24px 0 18px; padding: 16px; border-radius: 14px; background: #fff; color: #1a73e8;
+    font-weight: 700; font-size: 18px; text-decoration: none; }
+  .howto { background: rgba(255,255,255,.14); border-radius: 14px; padding: 14px 16px; text-align: left; font-size: 14px; line-height: 1.7; }
+  .howto b { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <img src="icon-512.png" alt="">
+  <h1>名刺管理</h1>
+  <div>会社のGoogleアカウントで使えます</div>
+  <a class="btn" id="open" href="#">アプリを開く</a>
+  <div class="howto">
+    <b>ホーム画面に追加すると、次からアイコンで開けます</b>
+    iPhone：下の共有ボタン（□に↑）→「ホーム画面に追加」<br>
+    Android：右上の︙ →「ホーム画面に追加」
+  </div>
+</div>
+<script>
+  var APP_URL = 'https://script.google.com/a/macros/joysmilink.co.jp/s/AKfycbya1BM7CuOJUK80qeSpt4yUPQUuk_QrIHLvsbY0CGfigE-7oo-xiE-Eyd3kvlE9Q9PHhQ/exec';
+  document.getElementById('open').href = APP_URL;
+  // 2回目以降（ホーム画面のアイコンから開いたとき）は、そのままアプリへ
+  var params = new URLSearchParams(location.search);
+  var seen = false;
+  try { seen = localStorage.getItem('meishi-seen') === '1'; localStorage.setItem('meishi-seen', '1'); } catch (e) {}
+  if (!params.has('setup') && (params.has('go') || seen || navigator.standalone)) {
+    location.replace(APP_URL);
+  }
+</script>
+</body>
+</html>
