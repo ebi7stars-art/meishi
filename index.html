@@ -6,10 +6,13 @@
 <title>名刺管理</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-title" content="名刺管理">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1a73e8">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <style>
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
     background: linear-gradient(135deg, #1e3a8a, #1a73e8 55%, #14b8a6); color: #fff; min-height: 100vh;
@@ -38,12 +41,15 @@
 <script>
   var APP_URL = 'https://script.google.com/a/macros/joysmilink.co.jp/s/AKfycbya1BM7CuOJUK80qeSpt4yUPQUuk_QrIHLvsbY0CGfigE-7oo-xiE-Eyd3kvlE9Q9PHhQ/exec';
   document.getElementById('open').href = APP_URL;
-  // 2回目以降（ホーム画面のアイコンから開いたとき）は、そのままアプリへ
+  // ホーム画面のアイコンから開いたときだけ、そのままアプリへ移動します。
+  // ブラウザで開いたときは移動しないので、この画面のままホーム画面に追加できます。
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   var params = new URLSearchParams(location.search);
-  var seen = false;
-  try { seen = localStorage.getItem('meishi-seen') === '1'; localStorage.setItem('meishi-seen', '1'); } catch (e) {}
-  if (!params.has('setup') && (params.has('go') || seen || navigator.standalone)) {
-    location.replace(APP_URL);
+  if (standalone || params.has('go')) {
+    document.getElementById('box').innerHTML = '<img src="icon-512.png" alt=""><h1>名刺管理を開いています…</h1>' +
+      '<a class="btn" href="' + APP_URL + '">開かないときはここを押す</a>';
+    location.href = APP_URL;
   }
 </script>
 </body>
